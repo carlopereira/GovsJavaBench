@@ -1,0 +1,73 @@
+<section id="aws" class="cloud">
+  <div class="eyebrow">01 &nbsp; / &nbsp; Custo por operação · AWS São Paulo</div>
+  <h2>Quanto custa um milhão de operações?</h2>
+  <p style="margin:12px 0 26px">A comparação usa o mesmo volume de transações concluídas e o mesmo limite de latência. O consumo foi medido no Mac. Os preços de CPU, memória e PostgreSQL vêm da AWS.</p>
+  <div class="costInputs">
+    <label>Pico em operações/s<select id="demand" aria-label="Pico em operações por segundo"></select></label>
+    <label>Média em relação ao pico<select id="duty"><option value="10">10%</option><option value="25">25%</option><option value="50" selected>50%</option><option value="75">75%</option><option value="100">100%</option></select></label>
+    <label>Uso máximo planejado<select id="util"><option value="50">50%</option><option value="60">60%</option><option value="70" selected>70%</option><option value="80">80%</option><option value="90">90%</option></select></label>
+    <label>vCPU por núcleo local<select id="factor"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label>
+  </div>
+  <div class="split" style="margin:12px 0 22px"><small id="costScope"></small><button id="reset" class="btn">Restaurar</button></div>
+  <div id="estimate" aria-live="polite"></div>
+  <details open><summary>Como chegamos ao custo unitário?</summary>
+    <p><b>1. Demanda equivalente.</b> Cada opção de pico passou na triagem das duas stacks. A fração média distribui o custo da capacidade reservada pelas operações do dia. Por exemplo, 10 mil op/s de pico e média de 50% representam 18 milhões de operações por hora. Uma transferência com duas partidas conta uma vez.</p>
+    <p><b>2. Aplicação.</b> Medimos os segundos de CPU por operação em cada rodada. A mediana multiplicada pela taxa de pico dá o número de núcleos ocupados. Dividimos essa CPU e o maior RSS observado pela ocupação planejada para reservar folga. Selecionamos a menor combinação compatível de vCPU e memória do Fargate Linux ARM64 para uma tarefa. A cobrança considera a reserva inteira. Reduzir o RSS só gera economia se permitir baixar a reserva.</p>
+    <p><b>3. Banco comum.</b> Usamos o maior consumo mediano de CPU do cluster entre as stacks e a mesma folga para escolher uma classe db.m7g Single-AZ. Incluímos 100 GB gp3. O banco atende ao mesmo conjunto de transações e recebe a mesma classe em cada alternativa.</p>
+    <p><b>4. Conversão em dólares.</b> Somamos as tarifas horárias da tarefa, do banco e do armazenamento mensal dividido por 730. Dividimos pelo volume médio de operações por hora e multiplicamos por um milhão. Os valores têm casas adicionais para tornar visíveis diferenças pequenas.</p>
+    <p id="arithmetic"></p>
+  </details>
+  <details open><summary>Quanto custa a mistura em cada pico testado?</summary>
+    <p>Considere a mesma fração de uso médio e os mesmos critérios de reserva em todas as linhas. O custo por operação pode cair quando o banco atende mais operações e voltar a subir quando é preciso contratar a próxima faixa. A tabela só compara a sequência de taxas aprovadas na triagem.</p>
+    <div class="scroll" id="rateCosts"></div>
+  </details>
+  <details open><summary>Quanto a resposta muda com as premissas?</summary>
+    <p>Não há equivalência conhecida entre um núcleo deste Mac e uma vCPU do Graviton. A tabela varia o multiplicador de CPU para ambas as tecnologias, mantendo a demanda e a folga. Um pequeno aumento pode exigir a próxima faixa de reserva.</p>
+    <div class="scroll" id="sensitivity"></div>
+  </details>
+  <details open><summary>Quanto custa cada tipo de operação isoladamente?</summary>
+    <p>Ensaio complementar fixo com 1 milhão de cadastros e 10 mil op/s por tipo. Cada linha supõe um serviço dedicado àquela operação. Os valores não se somam. São dois pares, com 1 s por operação isolada e 5 s na mistura. A última coluna da primeira tabela compara Go com Java. O pico desta tabela é fixo e os demais controles de custo se aplicam.</p>
+    <div class="scroll" id="typeCosts"></div>
+    <p>Veja o que explica essas reservas. CPU/op é o tempo de processador do cliente por transação. O p99 indicado é o pior dos dois pares por linguagem e inclui a fila.</p>
+    <div class="scroll" id="typeEvidence"></div>
+    <p>Um traço indica reprovação de pelo menos uma stack ou ausência de uma reserva compatível no modelo. Importar a base inteira por COPY não faz parte do tráfego transacional.</p>
+  </details>
+  <div class="note" id="pricing"></div>
+  <p class="note">Simulação de computação e armazenamento básico, sem alta disponibilidade, rede, balanceador, NAT, IPs, backups extras, IOPS adicionais, licenças, observabilidade, suporte, descontos ou impostos. O tamanho calculado por CPU não verifica limites de I/O, heap, memória do banco ou o p99 na nuvem. O tempo do gerador de carga integra a CPU da aplicação.</p>
+</section>
+<section id="capacidade">
+  <div class="heading split">
+    <div><div class="eyebrow">02 &nbsp; / &nbsp; Teste de carga</div>
+    <h2>Até onde cada stack acompanha a demanda?</h2>
+    <p>Primeiro aumentamos o número de sessões. Depois fixamos 16 sessões e programamos a chegada de operações, mesmo quando as anteriores ainda estavam em fila.</p></div>
+    <label class="selector">Limite de p99
+      <select id="slo"><option value="1">1 ms</option><option value="5">5 ms</option><option value="10">10 ms</option><option value="50">50 ms</option><option value="100" selected>100 ms</option><option value="250">250 ms</option></select>
+    </label>
+  </div>
+  <div class="grid">
+    <div class="panel">
+      <div class="split"><h3>Vazão por concorrência</h3><span class="micro">op/s</span></div>
+      <p class="sub">Mais sessões permitem trabalhar em paralelo. Quando a curva se estabiliza ou cai, acrescentar conexões deixa de ajudar.</p>
+      <div id="closedChart"></div><p id="closedRead" class="note"></p>
+    </div>
+    <div class="panel">
+      <div class="split"><h3>Latência com fila</h3><span class="micro">p99 · ms</span></div>
+      <p class="sub">Cada ponto mostra o pior p99 entre quatro rodadas. A escala vertical é logarítmica. A cada divisão, o tempo aumenta dez vezes.</p>
+      <div id="openChart"></div><p id="openRead" class="note"></p>
+    </div>
+  </div>
+  <div class="panel capacityBody">
+    <div class="split"><h3>Demanda aprovada nas quatro rodadas</h3><span class="micro scaleText"></span></div>
+    <p class="note" id="passRule"></p>
+    <div class="scroll" id="openTable"></div>
+    <p class="note">P99 é o tempo que 99% das respostas não ultrapassaram. Aqui ele inclui a espera desde a chegada programada. Cada patamar termina quando todas as respostas chegam. Se o tempo para esvaziar a fila cresce, a vazão realizada cai. A coluna “≥ 100 ms” soma as operações lentas das quatro rodadas, independentemente do filtro.</p>
+    <details><summary>Ver resultado por número de sessões</summary><div id="closedTable" class="scroll"></div>
+    <p>Em cada patamar foram 30 mil operações. Cada sessão só envia a próxima após a resposta anterior. Esse teste mede o paralelismo do cliente sem impor uma fila de chegadas.</p></details>
+  </div>
+  <div class="panel capacityBody" id="confirmation">
+    <div class="eyebrow">Verificação adicional · Base de 1 milhão · Meta original de 100 ms</div>
+    <h3 id="confirmTitle"></h3>
+    <p class="note" id="confirmRead"></p><div class="scroll" id="confirmTable"></div>
+    <p class="note">A confirmação dura 30 segundos por execução, em dois pares de ordem invertida. Picos curtos podem passar na triagem e falhar aqui. Mesmo uma aprovação nessa janela precisa ser verificada sob carga prolongada em produção.</p>
+  </div>
+</section>

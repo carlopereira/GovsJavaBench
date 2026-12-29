@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java × Go | Custo por operação e desempenho de ERP e banking</title>
+<style>
+:root{--ink:#132733;--dim:#516571;--bg:#f3f5f4;--paper:white;--line:#dce4e4;--java:#c54d19;--go:#007a71;--j:#ff9861;--g:#57e1c0;--night:#0d202c;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}a{color:inherit;text-underline-offset:4px}a:hover{opacity:.8}button{border:0;background:none;padding:0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #4088ed;outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2,h3,strong,b{font-weight:650}h1,h2,h3{line-height:1.08;letter-spacing:-.04em}h1{font-size:clamp(66px,7.1vw,106px);letter-spacing:-.073em}h1 span{color:#78909d;font-weight:300}h2{font-size:clamp(29px,3.1vw,44px)}h3{font-size:22px}p{color:var(--dim)}.wrap{width:min(1200px,91%);margin:auto}header{background:var(--night);color:white;--java:var(--j);--go:var(--g);--dim:#abbec8;--line:#2c4350}
+nav,.flex,.key,.brand,.segment,.split{display:flex;align-items:center;gap:16px}.split,nav{justify-content:space-between}nav{height:76px;border-bottom:1px solid var(--line);font-size:14px}.brand{font-size:16px;font-weight:650;letter-spacing:-.025em;gap:10px}.brand svg{width:33px}nav a{text-decoration:none;color:#c0d0d7;margin:0 10px}.btn{padding:9px 15px;border-radius:8px;border:1px solid #506470;font-size:14px;font-weight:550;white-space:nowrap}.btn:hover{background:#83939924}.btn svg{width:17px;vertical-align:-4px;margin-right:7px}
+.eyebrow,.tag,th,.micro{font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}.eyebrow{color:var(--go);margin-bottom:15px}.micro{color:var(--dim);font-weight:500;letter-spacing:.05em}.hero{display:grid;grid-template-columns:1fr 1.07fr;gap:5%;align-items:center;padding:54px 0 44px}.hero p{font-size:18px;max-width:465px;margin:16px 0 25px}.segment{width:max-content;border:1px solid var(--line);border-radius:11px;gap:3px;padding:4px;background:#81979f12}.segment button{padding:9px 20px;border-radius:7px;font-size:14px;font-weight:600;color:var(--dim)}.segment button[aria-pressed=true]{background:var(--ink);color:white}header .segment button[aria-pressed=true]{background:#f2f6f7;color:var(--night)}.segment button:hover{box-shadow:inset 0 0 0 1px #8ca2ae}
+.feature{background:#142c39;border:1px solid #324b57;border-radius:22px;padding:26px 30px}.feature .tag{color:var(--dim);letter-spacing:.04em}.feature .split{margin-bottom:16px}.mark{display:inline-block;width:10px;height:10px;border-radius:2px;background:currentColor;margin-right:6px}.go .mark{border-radius:50%}.java{color:var(--java)}.go{color:var(--go)}.big{font-size:clamp(34px,3.7vw,54px);font-weight:600;line-height:1;letter-spacing:-.045em}.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo .big{margin-top:6px}.muted,small{color:var(--dim);font-size:13px}.feature footer{padding-top:13px;border-top:1px solid var(--line);font-size:14px;color:#d0e0e7}.plot svg{width:100%;display:block}.plot{margin:10px 0 7px}.kpis{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:27px 0 35px}.kpi{padding:0 9%;border-left:1px solid var(--line)}.kpi:first-child{padding-left:0;border:none}.kpi:last-child{padding-right:0}.kpi strong{font-size:clamp(24px,2.55vw,37px);letter-spacing:-.045em}.kpi .flex{margin:8px 0 2px;gap:22px}.kpi .mark{width:8px;height:8px;vertical-align:middle}.kpi .micro{color:#b6c8d1}.kpi small{line-height:1.3;display:block}
+section{margin:56px 0;scroll-margin-top:20px}.heading{margin-bottom:22px;align-items:flex-end}.heading p{margin-top:10px;max-width:755px}.panel{border:1px solid var(--line);border-radius:18px;background:white;padding:26px 30px}.key{font-size:14px;font-weight:600;flex-shrink:0}.note{font-size:14px;color:var(--dim);margin-top:15px}.bars{display:grid;grid-template-columns:minmax(160px,1.3fr) 4fr 134px;gap:18px;padding:16px 0;align-items:center;border-bottom:1px solid var(--line)}.bars:last-child{border:none}.bars small{display:block}.track{display:grid;grid-template-columns:1fr 86px;gap:12px;align-items:center;font-size:14px;text-align:right;font-weight:600}.track+.track{margin-top:4px}.track div{height:10px;border-radius:3px;background:#edf1f1}.track i{display:block;height:100%;border-radius:3px;background:currentColor}.delta{font-size:14px;text-align:right}.delta small{font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.sub{margin-top:8px;font-size:14px}.resource{margin:20px 0 0}.resource .split{margin-bottom:6px;font-size:14px}.resource .track{grid-template-columns:1fr 100px}.resource .track div{height:13px}select,input{border:1px solid #bccbcc;border-radius:8px;padding:9px 13px;font-size:15px;background:white}select{font-weight:550;min-width:165px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}td,th{padding:13px 10px;border-bottom:1px solid var(--line)}th{color:var(--dim)}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}tr:last-child td{border:0}.strip{background:#e0eeeb;padding:18px 22px;border-radius:12px;font-size:15px;color:#194f4a;margin-top:18px}.cloud{background:var(--night);color:white;--dim:#b3c6d1;--line:#324a57;border-radius:22px;padding:34px;--go:var(--g)}.cloud input,.cloud select{color:var(--ink)}.cloud label{font-size:14px;color:#c1d0d8;display:flex;flex-direction:column;gap:7px}.cloud .big{margin:16px 0 12px;color:var(--go)}.costbar{display:flex;gap:3px;height:22px;margin:24px 0 12px}.costbar div{border-radius:3px}.cloud .grid{gap:36px}.cloud .note{border-top:1px solid var(--line);padding-top:18px;margin-top:24px}.cloud td{font-size:14px;white-space:normal}.cloud td+td{white-space:nowrap}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fields input{min-width:0;width:100%}.fields label:first-child{grid-column:1/-1}.cloud .btn{margin-top:14px}.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}.facts div{border-left:2px solid #8da8a8;padding-left:14px}.facts strong{display:block;font-size:19px;letter-spacing:-.02em}.facts small{display:block}details{border-top:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600}details p{font-size:15px;max-width:960px;margin-top:12px}body>footer{border-top:1px solid var(--line);padding:22px 0 38px}.narrow{max-width:750px}.nowrap{white-space:nowrap}
+@media(max-width:950px){nav .links{display:none}.hero{gap:3%}.feature{padding:22px}.kpi{padding:0 5%}.kpi .flex{gap:12px}.cloud .grid{gap:20px}.panel{padding:22px}.grid{grid-template-columns:1fr}.heading{align-items:flex-start;flex-direction:column}.facts{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.wrap{width:91%}nav{height:64px}.brand{font-size:14px;gap:6px}.btn{padding:8px 10px;font-size:13px}.hero{display:block;padding:32px 0 24px}.hero p{font-size:16px}.feature{margin-top:25px;padding:18px}.kpis{display:block;padding:6px 0 19px}.kpi,.kpi:first-child{padding:13px 0;border:0;display:grid;grid-template-columns:1fr auto;align-items:center}.kpi+.kpi{border-top:1px solid var(--line)}.kpi .flex{margin:0;gap:10px}.kpi small{grid-column:1/-1;margin-top:4px}.kpi strong{font-size:22px}.micro{font-size:10px}.panel,.cloud{padding:17px}.bars{grid-template-columns:1fr auto;gap:8px}.bars>div:nth-child(2){grid-row:2;grid-column:1/-1}.delta small{font-size:11px}.segment button{padding:8px 13px}section{margin:38px 0}.heading{gap:14px}.feature .tag{font-size:10px}.feature h3{font-size:19px}.facts strong{font-size:16px}.facts small{font-size:12px}body>footer .split{align-items:flex-start;flex-direction:column}.cloud input{padding:9px}.heading .segment{max-width:100%}.key{gap:12px}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav .links,.btn,.segment{display:none}.panel,.cloud,.kpis,.bars,.feature{break-inside:avoid}section{margin:24px 0}.hero{padding:20px 0}.wrap{width:98%}}
+@media(max-width:365px){.segment button{padding:8px 9px;font-size:13px}.brand{font-size:13px}.brand svg{width:24px}.kpi strong{font-size:19px}.kpi .flex{gap:6px}.feature .big{font-size:30px}.eyebrow{font-size:10px}.track{grid-template-columns:1fr 78px}}
+#insight{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+#insight p{font-size:15px;margin-top:7px}
+#insight strong{font-size:19px;letter-spacing:-.025em}
+@media(max-width:720px){#insight{grid-template-columns:1fr}}
+section{scroll-margin-top:80px}html{scroll-padding-top:5px}
+.sticky{position:sticky;top:0;background:#fffffff5;z-index:5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.sticky .wrap{height:54px;justify-content:flex-start;gap:32px}
+.sticky select{min-width:0;padding:3px 7px;font-size:14px;margin-left:6px}
+.sticky label,.jump{font-size:14px;font-weight:600}
+.jump{display:flex;gap:20px;margin-left:auto}.jump a{text-decoration:none}
+.selector{display:flex;gap:6px;flex-direction:column;font-size:13px;font-weight:600;white-space:nowrap}
+.hero .graphHelp{margin:2px 0 14px;font-size:13px}
+.capacityBody{margin:18px 0}.capacityBody details{margin:18px 0 -12px}
+.svgPlot svg{display:block;width:100%;margin:15px 0 0}
+.svgPlot svg text{fill:#546674;font:13px var(--mono)}
+.chartMsg{font-size:14px;line-height:1.45;margin-top:8px}
+.good,.bad{padding:4px 8px;border-radius:5px;font-weight:650;font-size:12px}
+.good{background:#e2f4ef;color:#046956}.bad{background:#fff1dc;color:#8e4710}
+.costInputs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.costInputs select{width:100%;min-width:0}
+.cloud .money{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:16px}
+.money>div{background:#193543;padding:20px;border-radius:13px}
+.money .big{font-size:clamp(25px,2.9vw,42px);color:inherit}
+.money .micro{letter-spacing:0;font-size:11px}
+.money p{font-size:14px}.cloud details{margin-top:12px}
+.cloud .scroll{margin:10px 0}.cloud td{white-space:nowrap}.cloud details p{max-width:100%;font-size:14px}
+.stacked{display:flex;gap:3px;margin:14px 0 5px}.stacked>span{height:14px;border-radius:3px}
+.cloud .strip{background:#173c42;color:#d0fff1;margin-bottom:18px}
+.cloud #pricing{overflow-wrap:anywhere}
+.cloud .fine{font-size:13px;color:var(--dim)}
+.hostgrid,.takeaways{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.hostgrid h3,.takeaways h3{font-size:20px;margin-bottom:8px}
+.hostgrid p{font-size:15px}.hostgrid div{padding:12px 0}
+.hostgrid div:nth-child(n+3){border-top:1px solid var(--line)}
+#hostInfo details{margin:16px 0 -10px}
+.questions{margin:46px 0}.questions p{margin-top:12px}
+.questions ol{padding:0;counter-reset:questions;list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:34px}
+.questions li{display:flex;align-items:flex-start;gap:16px;border-top:1px solid #d0ddda;padding:18px 0;font-weight:500;counter-increment:questions}
+.questions li:before{content:counter(questions,decimal-leading-zero);font:600 18px var(--mono);color:var(--go)}
+@media(max-width:900px){.cloud .money{grid-template-columns:1fr 1fr}.money>div:last-child{grid-column:1/-1}.costInputs{grid-template-columns:1fr 1fr}.questions ol,.hostgrid,.takeaways{grid-template-columns:1fr}.sticky .wrap{gap:16px}}
+@media(max-width:660px){.jump{display:none}.sticky .wrap{justify-content:space-between}.capacityBody .split{align-items:start;flex-direction:column}.costInputs{gap:10px}.costInputs label{font-size:12px}.cloud select{padding:8px;font-size:14px}.cloud .money{gap:8px}.money>div{padding:13px}.money .big{font-size:23px}.money .micro{font-size:10px}.money p{font-size:12px}.cloud h2{font-size:28px}.cloud td,td{font-size:13px}.heading .segment button{font-size:13px;padding:7px 11px}.hero .graphHelp{font-size:12px}.hero .feature h3{font-size:17px}.sticky .key{font-size:13px}}
+@media(max-width:360px){.cloud .money{grid-template-columns:1fr}.heading .segment button{padding:7px 8px}.costInputs{grid-template-columns:1fr}.sticky .wrap{gap:7px}}
+@media print{.sticky{position:static}.jump{display:none}.scroll{overflow:visible}td,th,.cloud td{font-size:9px;padding:7px 4px}.cloud{break-inside:auto}.questions li,details{break-inside:avoid}}
+#conclusao{scroll-margin-top:70px}.executive{padding:28px 0 32px}
+.introLine .eyebrow{margin:0}.executiveGrid{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;margin:28px 0}
+.executive h1{font-size:clamp(36px,4.4vw,63px);letter-spacing:-.055em;line-height:1.04;text-wrap:balance}
+.executive p{font-size:17px;margin-top:16px;line-height:1.5}
+.executive h1 em{color:var(--g);font-style:normal}
+.summaryBox{padding:21px 25px;background:#152e3b;border:1px solid #33515f;border-radius:18px}
+.summaryBox .summaryRow{display:grid;grid-template-columns:1.45fr 1fr 1fr;align-items:center;text-align:right;gap:6px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.summaryBox .summaryRow>span:first-child{text-align:left;color:#c0d1d9;font-size:14px}
+.summaryBox .summaryRow:first-child{padding-top:0}.summaryBox .summaryRow:nth-child(2) strong{font-size:clamp(21px,2vw,31px);letter-spacing:-.04em}
+.summaryBox .summaryRow:last-child{border:none;padding-bottom:0}
+.takeHome{padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.takeHome p{font-size:15px;color:#bed0d9;margin:0}.takeHome b{color:white}
+.benchRecap{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;margin-top:22px;align-items:center}
+.benchRecap .feature{--java:var(--j);--go:var(--g);color:white;--line:#385260;--dim:#b1c7d1}
+.benchRecap .feature p{font-size:13px;margin-bottom:12px}
+.benchRecap .kpis{padding:0;grid-template-columns:1fr;border:0;gap:12px}
+.benchRecap .kpi{padding:6px 0;border:0}.benchRecap .kpi .micro{color:var(--dim)}
+@media(max-width:900px){.executiveGrid{grid-template-columns:1fr;margin:18px 0;gap:19px}.executive p{font-size:16px}.summaryBox .summaryRow:nth-child(2) strong{font-size:28px}.benchRecap{grid-template-columns:1fr}}
+@media(max-width:720px){.introLine{align-items:start;flex-direction:column;gap:12px}.executive{padding:19px 0}.executive h1{font-size:35px}.executive p{font-size:15px;margin-top:10px}.takeHome{grid-template-columns:1fr;gap:8px;padding-top:6px}.summaryBox{padding:14px}.summaryBox .summaryRow{font-size:14px;grid-template-columns:1.45fr 1fr 1fr;gap:4px}.summaryBox .summaryRow:nth-child(2) strong{font-size:19px}.summaryBox .summaryRow>span:first-child{font-size:12px}.benchRecap .feature{padding:16px}.benchRecap .feature h3{font-size:17px}}
+@media(max-width:365px){.summaryBox .summaryRow:nth-child(2) strong{font-size:16px}.brand{font-size:12px}.summaryBox{padding:11px}.benchRecap .feature h3{font-size:15px}}
+.cloud{--java:var(--j)}.benchRecap .kpi .flex{margin:4px 0}.sticky{isolation:isolate}
+@media print{.sticky{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav><div class="brand"><svg viewBox="0 0 36 28" fill="none" aria-hidden="true"><path d="M2 26V14h7v12z" fill="#57e1c0"/><path d="M13 26V3h7v23z" fill="#ff9861"/><path d="M24 26V9h7v17z" fill="#e5f2f5"/></svg>Java × Go &nbsp; / &nbsp; Benchmark</div>
+<div class="links"><a href="#aws">Custo</a><a href="#capacidade">Carga</a><a href="#operacoes">Operações</a><a href="#recursos">Recursos</a><a href="#metodo">Ambiente</a><a href="#perguntas">Migração</a></div>
+<button class="btn" id="download"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Dados CSV</button></nav>
+<div id="conclusao" class="executive">
+<div class="split introLine"><div class="eyebrow">ERP + banking &nbsp; / &nbsp; conclusão do reteste</div>
+<div class="segment" id="size" aria-label="Clientes cadastrados"><button data-v="100000">100 mil clientes</button><button data-v="1000000">1 milhão de clientes</button></div></div>
+<div class="executiveGrid">
+<div><h1 id="verdict"></h1><p id="verdictDetail"></p></div>
+<div class="summaryBox" id="summaryBox"></div>
+</div>
+<div class="takeHome" id="takeHome"></div>
+<div class="muted" style="margin-top:18px">Java 27.0.1.1 &nbsp; · &nbsp; Go 1.27.5 &nbsp; · &nbsp; PostgreSQL 17.12 &nbsp; · &nbsp; <span id="machine"></span> &nbsp; · &nbsp; <a href="#metodo">Ver ambiente</a></div>
+</div>
+</div>
+</header>
+<div class="sticky"><div class="wrap split"><label>Base <select id="scale" aria-label="Tamanho da base"><option value="100000">100 mil</option><option value="1000000" selected>1 milhão</option></select></label><div class="key"><span class="java"><i class="mark"></i>Java</span><span class="go"><i class="mark"></i>Go</span></div><div class="jump"><a href="#aws">Custo</a><a href="#capacidade">Carga</a><a href="#conclusao">Conclusão</a></div></div></div>
+<main class="wrap">
+__SECTIONS__
+<section id="operacoes">
+<div class="heading split"><div><div class="eyebrow">03 &nbsp; / &nbsp; Por operação</div><h2>Leituras e transações</h2><p id="caption"></p></div>
+<div id="metric" class="segment" aria-label="Métrica"><button data-v="ops_s">Vazão</button><button data-v="mean_ms">Média</button><button data-v="p50">p50</button><button data-v="p95">p95</button><button data-v="p99">p99</button></div></div>
+<div class="panel"><div class="split"><div class="key"><span class="java"><i class="mark"></i>Java</span><span class="go"><i class="mark"></i>Go</span></div><span class="micro" id="unit"></span></div>
+<div id="compare"></div></div>
+<div class="note">Os valores são medianas de quatro rodadas. Média é a soma das latências dividida pela quantidade de operações da rodada. O p50 é a mediana das latências. O p95 e o p99 cobrem 95% e 99%, respectivamente. Cada linha usa sua própria escala a partir de zero. Na importação, a unidade é linha por segundo. A diferença é relativa ao menor valor para vazão e ao maior para latência. O resultado é inconclusivo se a diferença for inferior a 5% ou a direção mudar entre os quatro pares.</div>
+<div class="benchRecap"><div class="feature" aria-live="polite"><div class="split"><h3>Carga mista · 4 sessões</h3><span class="tag">Operações / s</span></div>
+<div id="mainStats" class="duo"></div><div id="rounds" class="plot"></div><p class="graphHelp">Cada ponto mostra a vazão em uma rodada. As linhas comparam a estabilidade das stacks em quatro pares alternados.</p><footer id="lead"></footer></div>
+<div class="kpis" id="kpis"></div></div><div class="strip" id="scaleNote"></div>
+</section>
+<section id="recursos">
+<div class="heading split"><div><div class="eyebrow">04 &nbsp; / &nbsp; Diagnóstico</div><h2>Aplicação, banco e disco</h2><p>Escolha uma fase para inspecionar as medianas e as oito execuções individuais.</p></div><select aria-label="Fase para diagnóstico" id="phase"></select></div>
+<div class="grid"><div class="panel"><h3>Processo da aplicação</h3><p class="sub">O RSS mostra memória residente. CPU de 100% equivale a um núcleo ocupado. O tempo de CPU soma o trabalho dos núcleos e pode superar a duração da fase.</p><div id="app"></div></div>
+<div class="panel"><h3>Disco do computador</h3><p class="sub">IOPS conta acessos por segundo. MiB/s mede a quantidade transferida. Muitos acessos pequenos podem mover poucos dados. As taxas incluem todos os processos do computador.</p><div id="disk"></div></div></div>
+<div class="panel" id="insight"></div>
+<div class="panel" style="margin-top:18px"><h3>PostgreSQL</h3><div class="scroll" id="pg"></div><p class="note">Blocos lidos pelo PostgreSQL podem vir do cache do sistema operacional. WAL mede os bytes de log gerados. As gravações posteriores do checkpoint ficam fora da janela da fase.</p></div>
+<div class="panel" style="margin-top:18px"><div class="split"><h3>Rodada por rodada</h3><span id="sample" class="micro"></span></div><div class="scroll" id="raw"></div><p class="note">Ordem real de execução. O p95 é o tempo que 95% das operações não ultrapassaram. A importação é um único COPY por rodada e não tem percentis por linha.</p></div>
+</section>
+<section id="metodo">
+<div class="eyebrow">05 &nbsp; / &nbsp; Protocolo</div><h2>Como o teste foi feito</h2>
+<div class="facts" id="facts"></div><div id="hostInfo" class="panel capacityBody"></div>
+<div class="panel">
+<div class="split"><h3>Mesma carga, uma aplicação por vez</h3><button id="json" class="btn">JSON bruto</button></div>
+<p class="note" id="context"></p>
+<div id="checks" class="strip" style="margin-bottom:20px"></div>
+<details open><summary>O que a carga mista representa?</summary><p>A mistura de referência usa 30 mil operações por execução. Os patamares de demanda usam o mesmo mix com volumes próprios. 50% consultam um cadastro, 20% listam carteiras, 10% emitem títulos, 10% transferem dinheiro e 10% atualizam cadastros. Na fase de referência, cada trabalhador envia a próxima operação ao receber a resposta. Na carga aberta, os horários de chegada independem da resposta anterior. Não há espera humana, fila HTTP, autenticação ou serviços externos. Cada transferência é uma instrução atômica no PostgreSQL com bloqueios ordenados e partidas dobradas.</p></details>
+<details><summary>Como as aplicações foram comparadas?</summary><p>Um processo novo por execução aquece todas as fases com 20 mil cadastros. Em seguida, as tabelas são recriadas. Cada aplicação gera e envia 32 campos via COPY texto com uma conexão. Após ANALYZE e checkpoint, quatro conexões executam o mesmo SQL parametrizado. Na sequência, o pool abre até 64 conexões. Cada degrau de concorrência ativa apenas as sessões indicadas. As fases acumulam estado na mesma ordem, com chaves distintas. A ordem é Java/Go, Go/Java, Java/Go e Go/Java. O cache do SO é preservado. Medianas de quatro rodadas são calculadas separadamente, inclusive para os percentis. O gráfico superior liga os valores observados em cada par, em escala linear a partir de zero.</p></details>
+<details><summary>Como interpretar as medições?</summary><p>Tempos monotônicos incluem o driver, a ida ao banco local, o processamento do resultado e a confirmação. O RSS é o máximo observado no processo durante a fase, com amostragem de cerca de 10 ms, incluindo memória nativa. Não inclui o servidor PostgreSQL. CPU é a soma de tempo de usuário e sistema dividida pela duração. IOPS vêm dos contadores de dispositivos do macOS. Fases curtas, gravações em segundo plano e outros processos afetam as taxas. O CSV traz a duração exata das janelas de I/O.</p></details>
+<details><summary>O que ainda falta para dimensionar produção?</summary><p>Um milhão de cadastros não determina o número de usuários simultâneos. Estes testes locais e curtos não medem saturação sustentada nem o tráfego entre EC2 e RDS. É preciso reproduzir picos reais, filas, contenção e metas de p99 na AWS. Um ensaio de duração prolongada no ambiente de destino precisa validar o tamanho das reservas, a redundância e os custos projetados.</p></details>
+</div>
+</section>
+<section id="perguntas">
+<div class="heading"><div class="eyebrow">06 &nbsp; / &nbsp; Decisão de arquitetura</div><h2>O que vale levar para a decisão</h2></div>
+<div id="decision" class="panel"></div>
+<div class="questions">
+<h2>10 perguntas antes de migrar entre Java e Go</h2>
+<p>Use as respostas para comparar uma migração com a manutenção e a otimização da stack atual.</p>
+<ol>
+<li>Qual problema mensurável a migração deve resolver, e quanto custa mantê-lo hoje?</li>
+<li>Quantos clientes fazem transações ao mesmo tempo no fechamento do mês, e qual é a distribuição real das operações?</li>
+<li>Qual p99 e qual taxa de erro são aceitáveis para consultas, baixas e transferências, incluindo filas e rede?</li>
+<li>O limite atual está na aplicação, nas consultas, nos índices, no pool de conexões ou no armazenamento?</li>
+<li>Com a mesma disponibilidade, o menor consumo observado permite reduzir de fato alguma reserva paga?</li>
+<li>Como cada versão se comporta após horas de carga, durante coleta de lixo, picos e reinícios?</li>
+<li>Como preservar idempotência, centavos, partidas dobradas e auditoria diante de falhas e reenvios?</li>
+<li>A equipe consegue manter, observar e corrigir a nova stack em produção com a mesma agilidade?</li>
+<li>Quantos meses de economia líquida pagariam a reescrita, o treinamento, a validação e a operação paralela?</li>
+<li>Qual fluxo pode ser migrado primeiro e quais critérios acionam a reversão sem perda de dados?</li>
+</ol></div></section>
+</main>
+<footer><div class="wrap split"><span class="micro" id="date"></span><button class="btn" onclick="window.print()">Imprimir relatório</button></div></footer>
+<script>
+const data=__DATA__, aws=__AWS__, follow=__FOLLOW__;
+const $=id=>document.getElementById(id), put=(id,s)=>$(id).innerHTML=s;
+const labels={load:"Importação",profile:"Perfil do cliente",portfolio:"Carteira",report:"Análise de crédito",issue:"Emissão de título",settle:"Baixa de título",transfer:"Transferência",mixed:"Carga mista"};
+const info=["32 campos por cliente","Consulta pela chave","Página de 20 clientes","Grupos de 1.000 clientes","Criação com vencimento","Liquidação e recibo","Débito e crédito atômicos","5 tipos de operação"];
+const fmt=(v,d=0)=>v==null?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=v=>'US$ '+fmt(v,2);
+const median=a=>{const s=[...a].sort((x,y)=>x-y);return (s[1]+s[2])/2};
+const langs=['Java','Go'], badge=l=>'<b class="'+l.toLowerCase()+'"><i class="mark"></i>'+l+'</b>';
+let size=1000000, metric='ops_s',phase='mixed';
+function samples(op,l,n=size){
+ return data.runs.filter(r=>r.customers===n&&r.language===l).map(r=>r.metrics.find(m=>m.phase===op))
+}
+const values=(op,k,n=size)=>langs.map(l=>samples(op,l,n).map(m=>typeof k==='function'?k(m):m[k]));
+const pair=(op,k,n=size)=>values(op,k,n).map(median);
+const metricName={ops_s:'Vazão',mean_ms:'Tempo médio',p50:'Latência p50',p95:'Latência p95',p99:'Latência p99'};
+function compare(op,k){
+ const [j,g]=values(op,k),a=median(j),b=median(g),rate=k==='ops_s';
+ const high=rate?a>b:a<b, leader=high?'Java':'Go';
+ const wins=j.filter((v,i)=>rate?(high?v>g[i]:v<g[i]):(high?v<g[i]:v>g[i])).length;
+ const gap=100*Math.abs(a-b)/(rate?Math.min(a,b):Math.max(a,b));
+ return {leader,wins,gap,clear:wins===4&&gap>=5}
+}
+function setButtons(id,v){
+ for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.v===String(v)))
+}
+function graph(){
+ const ys=values('mixed','ops_s'),max=Math.ceil(Math.max(...ys.flat())/10000)*10000;
+ const x=i=>64+127*i,y=v=>97-v*87/max;
+ let s='<svg viewBox="0 0 490 124" role="img" aria-label="Vazão por par de execuções">';
+ for(const v of [0,max/2,max])s+='<path d="M44 '+y(v)+'H466" stroke="#395260" stroke-dasharray="3 4"/><text x="0" y="'+(y(v)+4)+'" font-size="12" fill="#abc1cc">'+fmt(v/1000)+(v?'k':'')+'</text>';
+ for(let i=0;i<4;i++)s+='<text x="'+x(i)+'" y="118" fill="#abc1cc" font-size="12" text-anchor="middle">Par '+(i+1)+'</text>';
+ ys.forEach((arr,l)=>{
+ const color=l?'#57e1c0':'#ff9861';
+ s+='<polyline stroke-width="2.5" stroke="'+color+'" fill="none" points="'+arr.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+ arr.forEach((v,i)=>{s+='<g transform="translate('+x(i)+' '+y(v)+')"><title>'+langs[l]+', par '+(i+1)+' · '+fmt(v)+' op/s</title>'+(l?'<circle r="4" fill="'+color+'"/>':'<rect x="-5" y="-5" width="10" height="10" rx="1" fill="'+color+'"/>')+'</g>'})
+ });
+ put('rounds',s+'</svg>')
+}
+function hero(){
+ setButtons('size',size);
+ put('mainStats',pair('mixed','ops_s').map((v,i)=>'<div>'+badge(langs[i])+'<div class="big">'+fmt(v)+'</div></div>').join(''));
+ graph();
+ const c=compare('mixed','ops_s');
+ put('lead','Mediana '+fmt(c.gap,1)+'% maior em '+c.leader+' · '+c.wins+' de 4 pares. '+(c.clear?'Direção consistente.':'Resultado inconclusivo.'));
+ const rss=pair('mixed','rss_mib');
+ const tiles=[['Importação · segundos',pair('load','seconds'),2,fmt(size)+' clientes em um único lote'],
+ ['Latência p95 · ms',pair('mixed','p95'),3,'Tempo de resposta na carga mista'],
+ ['Pico de RSS · MiB',rss,1,(rss[0]>rss[1]?'Go':'Java')+' usou '+fmt(100*(1-Math.min(...rss)/Math.max(...rss)),1)+'% menos memória na carga mista']];
+ put('kpis',tiles.map(([title,nums,d,help])=>'<div class="kpi"><div class="micro">'+title+'</div><div class="flex">'+nums.map((n,i)=>'<strong class="'+langs[i].toLowerCase()+'" aria-label="'+langs[i]+' '+fmt(n,d)+'"><i class="mark"></i>'+fmt(n,d)+'</strong>').join('')+'</div><small>'+help+'</small></div>').join(''));
+ const a=pair('mixed','ops_s',100000),b=pair('mixed','ops_s',1000000);
+ put('scaleNote','<b>De 100 mil para 1 milhão.</b> A vazão mediana da carga mista mudou '+langs.map((l,i)=>fmt(100*(b[i]/a[i]-1),1)+'% em '+l).join(' e ')+'. '+(values('mixed','ops_s',1000000).every(v=>v[3]===Math.min(...v))?'No último par de 1 milhão, as duas aplicações registraram sua menor vazão mista. A rodada foi mantida.':'Todas as rodadas foram mantidas.')+'');
+}
+function tracks(nums,d){
+ const max=Math.max(...nums,0.00000001);
+ return nums.map((v,i)=>'<div class="track '+langs[i].toLowerCase()+'" aria-label="'+langs[i]+' '+fmt(v,d)+'"><div><i style="width:'+100*v/max+'%"></i></div><span>'+fmt(v,d)+'</span></div>').join('')
+}
+function comparison(){
+ setButtons('metric',metric);
+ const speed=metric==='ops_s';
+ put('caption',metricName[metric]+' com '+fmt(size)+' clientes. '+(speed?'Valores maiores indicam mais trabalho concluído por segundo.':'Valores menores indicam respostas mais rápidas.'));
+ put('unit',speed?'Operações / s ↑':'Milissegundos ↓');
+ put('compare',Object.keys(labels).map((op,i)=>{
+ if(!speed&&op==='load')return '';
+ const nums=pair(op,metric),c=compare(op,metric);
+ return '<div class="bars"><div><strong>'+labels[op]+'</strong><small>'+info[i]+'</small></div><div>'+tracks(nums,speed?0:3)+'</div><div class="delta"><b class="'+(c.clear?c.leader.toLowerCase():'')+'">'+(c.gap<.05?'Empate':c.leader+' '+(speed?'+':'−')+fmt(c.gap,1)+'%')+'</b><small>'+(c.clear?'Consistente':'Inconclusivo')+' · '+c.wins+'/4</small></div></div>'
+ }).join(''));
+}
+function table(names,rows){
+ return '<table><thead><tr>'+names.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+function diagnostics(){
+ const chart=spec=>spec.map(([label,k,d])=>'<div class="resource"><div class="split"><b>'+label+'</b></div>'+tracks(pair(phase,k),d)+'</div>').join('');
+ put('app',chart([['Pico de RSS · MiB','rss_mib',1],['CPU do processo · %','cpu_pct',1],['Tempo de CPU · s','cpu_s',3],['Duração da fase · s','seconds',3]]));
+ put('disk',chart([['Leitura · IOPS','read_iops',0],['Gravação · IOPS','write_iops',0],['Leitura · MiB/s','read_mib_s',2],['Gravação · MiB/s','write_mib_s',2]]));
+ const [cpuJ,cpuG]=pair(phase,m=>1e6*m.cpu_s/m.operations);
+ const rowsOrOps=phase==='load'?'linha':'operação';
+ const all=samples(phase,'Java').concat(samples(phase,'Go'));
+ const reads=all.map(m=>m.pg_read_blocks);
+ const note=Math.max(...reads)===0?'O PostgreSQL serviu os blocos a partir do cache compartilhado nas oito rodadas. As leituras de disco observadas no host não medem a demanda desta consulta.':'O PostgreSQL registrou de '+fmt(Math.min(...reads))+' a '+fmt(Math.max(...reads))+' blocos lidos por rodada. Esses blocos podem ter vindo do cache do macOS.';
+ put('insight','<div><strong>CPU por '+rowsOrOps+'</strong><p>O processo Java usou '+fmt(cpuJ,2)+' µs de CPU por '+rowsOrOps+' e o Go, '+fmt(cpuG,2)+' µs. São medianas do tempo de CPU dividido pelo volume concluído.</p></div><div><strong>De onde vieram as leituras?</strong><p>'+note+'</p></div>');
+ put('pg',table(['Stack','Blocos lidos','Acertos em cache','Taxa de acerto','WAL · MiB','Janela de I/O · s'],langs.map((l,i)=>[badge(l),fmt(pair(phase,'pg_read_blocks')[i]),fmt(pair(phase,'pg_hit_blocks')[i]),fmt(pair(phase,m=>100*m.pg_hit_blocks/(m.pg_hit_blocks+m.pg_read_blocks))[i],2)+'%',fmt(pair(phase,'wal_mib')[i],2),fmt(pair(phase,'io_s')[i],3)])));
+ put('sample',fmt(samples(phase,'Go')[0].operations)+(phase==='load'?' linhas':' operações')+' por rodada');
+ const rows=data.runs.filter(r=>r.customers===size).map(r=>{
+ const m=r.metrics.find(x=>x.phase===phase);
+ return [badge(r.language),r.pair,fmt(m.seconds,3),fmt(m.ops_s),fmt(m.mean_ms,3),fmt(m.p50,3),fmt(m.p95,3),fmt(m.p99,3),fmt(m.rss_mib,1),fmt(m.cpu_pct,1),fmt(m.read_iops),fmt(m.write_iops)]
+ });
+ put('raw',table(['Stack','Par','Tempo · s','Op/s','Média · ms','p50 · ms','p95 · ms','p99 · ms','RSS · MiB','CPU %','IOPS L','IOPS G'],rows));
+}
+function render(){$('scale').value=size;hero();comparison();diagnostics();analysis()}
+$('size').onclick=e=>{if(e.target.dataset.v){size=Number(e.target.dataset.v);render()}};
+$('metric').onclick=e=>{if(e.target.dataset.v){metric=e.target.dataset.v;comparison()}};
+put('phase',Object.keys(labels).map(op=>'<option value="'+op+'">'+labels[op]+'</option>').join(''));
+$('phase').value=phase;
+$('phase').onchange=e=>{phase=e.target.value;diagnostics()};
+const q=aws.quotes;
+__COST__
+__ANALYSIS__
+const env=data.environment; $('machine').textContent=env.chip;
+put('facts',[['Java 27.0.1.1','Zulu 27.30+201 · pgJDBC '+env.jdbc],['Go 1.27.5','pgx '+env.pgx],['PostgreSQL 17.12','512 MiB de shared_buffers'],[env.chip,env.cores+' núcleos · '+env.memory/2**30+' GiB · macOS '+env.os]].map(([a,b])=>'<div><strong>'+a+'</strong><small>'+b+'</small></div>').join(''));
+put('context','A triagem tem 16 execuções, quatro pares por escala. Cada aplicação importou a base e executou 100.800 operações de referência, 180 mil por concorrência e 640 mil com chegadas programadas. Depois houve quatro execuções adicionais com 1 milhão de clientes. As validações ocorreram fora do cronômetro.');
+put('checks','<b>20 de 20 execuções validadas.</b> Cada rodada da triagem terminou com 91 mil títulos, 6 mil recibos e 182 mil lançamentos. Os saldos por conta foram reconciliados. As duas stacks produziram as mesmas assinaturas por escala. Também foram testadas duplicidade, falta de saldo e conta de destino inexistente.');
+put('date','Benchmark local · '+env.start.slice(0,10).split('-').reverse().join('/')+' · ARM64');
+function download(name,content,type){
+ const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');
+ a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+$('json').onclick=()=>download('evidencias.json',JSON.stringify({screening:data,confirmation:follow,aws},null,2),'application/json');
+$('download').onclick=()=>{
+ const rows=[];
+ for(const r of [...data.runs,...follow.runs]){
+  const {language,customers,pair,start,end}=r;
+  const blocks=r.metrics?{base:r.metrics,sessions:r.closed,offered:r.opened}:{isolated:r.isolated,confirmation:[r.probe]};
+  for(const [series,ms] of Object.entries(blocks))for(const m of ms)rows.push({language,customers,pair,start,end,series,...m});
+ }
+ const cols=Object.keys(rows[0]);
+ download('observations.csv',[cols.join(','),...rows.map(r=>cols.map(k=>r[k]??'').join(','))].join('\r\n'),'text/csv')
+};
+$('scale').onchange=()=>{size=+$('scale').value;render()};
+hostInfo();render();
+</script>
+</body></html>

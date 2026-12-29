@@ -1,0 +1,114 @@
+{
+  "region": "sa-east-1",
+  "captured": "2026-12-29",
+  "quotes": {
+    "vcpu": {
+      "sku": "2UEYQ47XUEYYFHF4",
+      "usd": 0.0557,
+      "unit": "hours",
+      "description": "AWS Fargate - ARM - vCPU - South America (Sao Paulo)",
+      "effective": "2026-11-01",
+      "published": "2026-12-10T17:55:00Z",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/20261210175500/sa-east-1/index.csv"
+    },
+    "ram": {
+      "sku": "AEFDYQZUX9UPNTBJ",
+      "usd": 0.00612,
+      "unit": "hours",
+      "description": "AWS Fargate - ARM - Memory - South America (Sao Paulo)",
+      "effective": "2026-11-01",
+      "published": "2026-12-10T17:55:00Z",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/20261210175500/sa-east-1/index.csv"
+    },
+    "ebs": {
+      "sku": "FJRJF7DYJ65UXC5J",
+      "usd": 0.152,
+      "unit": "GB-Mo",
+      "description": "$0.152 per GB-month of General Purpose (gp3) provisioned storage - South America (Sao Paulo)",
+      "effective": "2026-12-01",
+      "published": "2026-12-28T23:56:59Z",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261228235659/sa-east-1/index.csv"
+    },
+    "ec2": {
+      "sku": "THXMTZ5DAXEGEMDC",
+      "usd": 0.1301,
+      "unit": "Hrs",
+      "description": "$0.1301 per On Demand Linux m7g.large Instance Hour",
+      "effective": "2026-12-01",
+      "published": "2026-12-28T23:56:59Z",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261228235659/sa-east-1/index.csv"
+    },
+    "multi_storage": {
+      "sku": "76QZ3RFK75ZTYQZE",
+      "usd": 0.438,
+      "unit": "GB-Mo",
+      "description": "$0.438 per GB-month of provisioned GP3 storage for Multi-AZ deployments running PostgreSQL",
+      "effective": "2026-12-01",
+      "published": "2026-12-18T17:57:24Z",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/20261218175724/sa-east-1/index.csv"
+    },
+    "db4": {
+      "sku": "EUB2TY64HUX6WPJS",
+      "usd": 0.442,
+      "unit": "Hrs",
+      "description": "USD 0.442 per RDS db.m7g.xlarge Single-AZ instance hour (or partial hour) running PostgreSQL",
+      "effective": "2026-12-01",
+      "published": "2026-12-18T17:57:24Z",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/20261218175724/sa-east-1/index.csv"
+    },
+    "multi": {
+      "sku": "KX4PWCHFA8B8HFRN",
+      "usd": 0.442,
+      "unit": "Hrs",
+      "description": "USD 0.442 per RDS db.m7g.large Multi-AZ instance hour (or partial hour) running PostgreSQL",
+      "effective": "2026-12-01",
+      "published": "2026-12-18T17:57:24Z",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/20261218175724/sa-east-1/index.csv"
+    },
+    "rds": {
+      "sku": "PBD7R4387HUG66BN",
+      "usd": 0.221,
+      "unit": "Hrs",
+      "description": "USD 0.221 per RDS db.m7g.large Single-AZ instance hour (or partial hour) running PostgreSQL",
+      "effective": "2026-12-01",
+      "published": "2026-12-18T17:57:24Z",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/20261218175724/sa-east-1/index.csv"
+    },
+    "db32": {
+      "sku": "Q5MQZDVG8MCN79BP",
+      "usd": 3.536,
+      "unit": "Hrs",
+      "description": "USD 3.536 per RDS db.m7g.8xlarge Single-AZ instance hour (or partial hour) running PostgreSQL",
+      "effective": "2026-12-01",
+      "published": "2026-12-18T17:57:24Z",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/20261218175724/sa-east-1/index.csv"
+    },
+    "db8": {
+      "sku": "R9QYTXZBDBN32M2M",
+      "usd": 0.884,
+      "unit": "Hrs",
+      "description": "USD 0.884 per RDS db.m7g.2xlarge Single-AZ instance hour (or partial hour) running PostgreSQL",
+      "effective": "2026-12-01",
+      "published": "2026-12-18T17:57:24Z",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/20261218175724/sa-east-1/index.csv"
+    },
+    "db16": {
+      "sku": "SD53GJQ84674UT5X",
+      "usd": 1.768,
+      "unit": "Hrs",
+      "description": "USD 1.768 per RDS db.m7g.4xlarge Single-AZ instance hour (or partial hour) running PostgreSQL",
+      "effective": "2026-12-01",
+      "published": "2026-12-18T17:57:24Z",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/20261218175724/sa-east-1/index.csv"
+    },
+    "storage": {
+      "sku": "WUJQNDPMFFXMBTAZ",
+      "usd": 0.219,
+      "unit": "GB-Mo",
+      "description": "$0.219 per GB-month of provisioned GP3 storage running PostgreSQL",
+      "effective": "2026-12-01",
+      "published": "2026-12-18T17:57:24Z",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/20261218175724/sa-east-1/index.csv"
+    }
+  }
+}
